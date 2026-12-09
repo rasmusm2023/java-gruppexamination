@@ -12,7 +12,7 @@ public class Elverktyg extends Verktyg {
     @Override
     public String beskriv() {
         String strom = batteridriven ? "batteri" : "sladd";
-        return "[Elverktyg]" + getId() + " " + getNamn() + " (" + getMarke() + ") - " + watt + " W, " + strom + " - " + getPrisPerDag() + " kr/dag";
+        return "[Elverktyg] #" + getId() + " " + getNamn() + " (" + getMarke() + ") - " + watt + " W, " + strom + " - " + getPrisPerDag() + " kr/dag";
     }
 
     @Override

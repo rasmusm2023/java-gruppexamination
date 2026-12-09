@@ -9,7 +9,7 @@ public class Handverktyg extends Verktyg {
 
     @Override
     public String beskriv(){
-        return "[Hanverktyg] #" + getId() + " " + getNamn() + " (" + getMarke() + ") - " + viktKg + " kg - " + getPrisPerDag() + " kr/dag";
+        return "[Handverktyg] #" + getId() + " " + getNamn() + " (" + getMarke() + ") - " + viktKg + " kg - " + getPrisPerDag() + " kr/dag";
     }
 
     @Override
