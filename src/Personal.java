@@ -1,10 +1,10 @@
 public class Personal {
 
-    private final String losenord = "hemligt123";
+    private static final String LOSENORD = "hemligt123";
     private boolean inloggad;
 
     public boolean loggaIn(String forsok) {
-        if (forsok.equals(losenord)) {
+        if (forsok.equals(LOSENORD)) {
             inloggad = true;
             return true;
         }

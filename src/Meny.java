@@ -6,11 +6,6 @@ public class Meny {
     private Verktygsregister register;
     private Personal personal;
 
-    public static void main(String[] args) {
-        Meny meny = new Meny();
-        meny.start();
-    }
-
     public void start() {
         scanner = new Scanner(System.in);
         register = new Verktygsregister();
@@ -19,7 +14,7 @@ public class Meny {
         while (true) {
             System.out.println("\n1. Visa alla");
             System.out.println("2. Sök");
-            if (personal.arInloggad() == false) {
+            if (!personal.arInloggad()) {
                 System.out.println("3. Logga in");
             } else {
                 System.out.println("3. Ändra pris");
@@ -33,7 +28,7 @@ public class Meny {
             String text = scanner.nextLine();
             int val = -1;
             try {
-                val = Integer.parseInt(text);
+                val = Integer.parseInt(text.trim());
             } catch (NumberFormatException e) {
                 System.out.println("Skriv en siffra.");
                 continue;
@@ -48,7 +43,7 @@ public class Meny {
             } else if (val == 2) {
                 sokVerktyg();
             } else if (val == 3) {
-                if (personal.arInloggad() == false) {
+                if (!personal.arInloggad()) {
                     System.out.print("Lösenord: ");
                     String forsok = scanner.nextLine();
                     if (personal.loggaIn(forsok)) {
@@ -114,7 +109,7 @@ public class Meny {
         String idText = scanner.nextLine();
         int id = 0;
         try {
-            id = Integer.parseInt(idText);
+            id = Integer.parseInt(idText.trim());
         } catch (NumberFormatException e) {
             System.out.println("Skriv en siffra.");
             return;
@@ -134,7 +129,7 @@ public class Meny {
             String prisText = scanner.nextLine();
             double pris = 0;
             try {
-                pris = Double.parseDouble(prisText);
+                pris = Double.parseDouble(prisText.trim());
             } catch (NumberFormatException e) {
                 System.out.println("Skriv ett tal.");
                 return;
@@ -158,7 +153,7 @@ public class Meny {
 
         int typ = 0;
         try {
-            typ = Integer.parseInt(typText);
+            typ = Integer.parseInt(typText.trim());
         } catch (NumberFormatException e) {
             System.out.println("Skriv en siffra.");
             return;
@@ -175,7 +170,7 @@ public class Meny {
             String volymText = scanner.nextLine();
             double tankvolym = 0;
             try {
-                tankvolym = Double.parseDouble(volymText);
+                tankvolym = Double.parseDouble(volymText.trim());
             } catch (NumberFormatException e) {
                 System.out.println("Skriv ett tal.");
                 return;
