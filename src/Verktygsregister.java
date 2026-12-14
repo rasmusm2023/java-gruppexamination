@@ -25,6 +25,11 @@ public class Verktygsregister {
         verktyg.add(new Handverktyg("Kofot", "Fiskars", 35, 1.8));
         verktyg.add(new Handverktyg("Skottkärra", "Jumbo", 90, 16.0));
         verktyg.add(new Handverktyg("Trappstege", "Wibe", 70, 7.5));
+
+        verktyg.add(new Motorverktyg("Motorsåg", "Husqvarna", 250, "Bensin", 0.5));
+        verktyg.add(new Motorverktyg("Gräsklippare", "Stiga", 200, "Bensin", 1.2));
+        verktyg.add(new Motorverktyg("Jordfräs", "Honda", 350, "Bensin", 2.0));
+        verktyg.add(new Motorverktyg("Elverk", "Yanmar", 400, "Diesel", 12.0));
     }
 
     public List<Verktyg> getAlla() {
