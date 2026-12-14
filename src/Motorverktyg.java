@@ -1,5 +1,3 @@
-import java.util.Locale;
-
 public class Motorverktyg extends Verktyg {
     private String bransle;
     private double tankvolymLiter;
@@ -12,7 +10,7 @@ public class Motorverktyg extends Verktyg {
 
     @Override
     public String beskriv(){
-        return "[Motorverktyg] #" + getId() + " " + getNamn() + " (" + getMarke() + ") - " + bransle.toLowerCase() + ", " + tankvolymLiter + " 1 - " + getPrisPerDag() + " kr/dag";
+        return "[Motorverktyg] #" + getId() + " " + getNamn() + " (" + getMarke() + ") - " + bransle.toLowerCase() + ", " + tankvolymLiter + " l - " + getPrisPerDag() + " kr/dag";
     }
 
     @Override
@@ -24,13 +22,16 @@ public class Motorverktyg extends Verktyg {
         return bransle;
     }
 
-    public void setBransle(String bransle){
-        if(bransle == null){
+    public void setBransle(String bransle) {
+        if (bransle == null) {
+            throw new IllegalArgumentException("Bränsle måste anges.");
+        }
+        if (bransle.equalsIgnoreCase("bensin")) {
             this.bransle = "Bensin";
-        } else if (bransle.equalsIgnoreCase("diesel")){
+        } else if (bransle.equalsIgnoreCase("diesel")) {
             this.bransle = "Diesel";
         } else {
-            throw new IllegalArgumentException("Bränsle måste vara Bensin eller Diesel");
+            throw new IllegalArgumentException("Bränsle måste vara Bensin eller Diesel.");
         }
     }
 
